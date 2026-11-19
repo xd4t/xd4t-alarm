@@ -6,7 +6,7 @@
 <p id="m">Đang mở Phím tắt…</p><a id="go" href="#">⏰ Đặt báo thức</a>
 </div><script>
 var p=new URLSearchParams(location.search),t=(p.get("t")||"").trim(),n=p.get("n")||"XD4 Bao thuc";
-if(!/^([01]?\d|2[0-3]):[0-5]\d$/.test(t)){document.getElementById("m").textContent="Giờ không hợp lệ.";document.getElementById("go").remove();}
+if(!/^(([01]?\d|2[0-3]):[0-5]\d)(,([01]?\d|2[0-3]):[0-5]\d){0,4}$/.test(t)){document.getElementById("m").textContent="Giờ không hợp lệ.";document.getElementById("go").remove();}
 else{var u="shortcuts://run-shortcut?name="+encodeURIComponent(n)+"&input=text&text="+encodeURIComponent(t);
-document.getElementById("m").textContent="Báo thức "+t;document.getElementById("go").href=u;location.href=u;}
+document.getElementById("m").textContent="Báo thức "+t.split(",").join(" và ");document.getElementById("go").href=u;location.href=u;}
 </script></body></html>
